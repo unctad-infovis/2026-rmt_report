@@ -7,7 +7,7 @@ function VideoEmbed({ title, url }) {
   playerUrl.searchParams.set('autoplay', '0');
   return (
     <div className="iframe_container iframe_16_9">
-      <iframe allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameBorder="0" src={playerUrl.toString()} loading="lazy" title={title} />
+      <iframe allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameBorder="0" src={playerUrl.toString()} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" title={title} />
     </div>
   );
 }
@@ -20,7 +20,7 @@ function PressVideo({ title, url, thumbnail_url }) {
       <div className="press_video_frame">
         <div className="press_video_blur" style={{ backgroundImage: `url(${thumbnail_url})` }} aria-hidden="true" />
         <div className="press_video_foreground">
-          <iframe src={playerUrl.toString()} title={title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen />
+          <iframe src={playerUrl.toString()} title={title} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen />
         </div>
       </div>
       <h4>{title}</h4>
